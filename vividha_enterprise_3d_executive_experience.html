@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vividha Enterprise — Build the Capability. Run It on Better Tools.</title>
+  <meta name="description" content="Vividha Enterprise is an integrated ecosystem combining executive and workforce capability building through AccelPro Academy with focused, purpose-built software products." />
+
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07080c',
+            surface: '#0d1017',
+            amberGold: '#f59e0b',
+            amberLight: '#fbbf24',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #07080c;
+      --bg-surface: #0d1017;
+      --accent-amber: #f59e0b;
+      --accent-amber-light: #fbbf24;
+      --accent-emerald: #10b981;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Clean scroll offset for sticky navbar */
+    section[id],
+    .track-anchor {
+      scroll-margin-top: 6.25rem;
+    }
+
+    /* Subtle ambient architectural grid */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Glassmorphism surface */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(16, 20, 30, 0.82) 0%, rgba(10, 13, 20, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 20px 50px -20px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+    }
+
+    /* 3D Perspective & Tilt Card Engine */
+    .tilt-wrapper {
+      perspective: 1200px;
+    }
+
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .tilt-card:hover {
+      border-color: rgba(245, 158, 11, 0.38);
+      box-shadow:
+        0 28px 60px -18px rgba(0, 0, 0, 0.85),
+        0 0 34px -8px rgba(245, 158, 11, 0.18),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Dynamic Specular Glare Layer */
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(251, 191, 36, 0.16) 0%,
+        rgba(255, 255, 255, 0.06) 28%,
+        transparent 68%
+      );
+      z-index: 1;
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* True Z-Depth Floating Inner Elements */
+    .z-20-float {
+      transform: translateZ(20px);
+      transform-style: preserve-3d;
+    }
+
+    .z-32-float {
+      transform: translateZ(32px);
+      transform-style: preserve-3d;
+    }
+
+    .z-45-float {
+      transform: translateZ(45px);
+      transform-style: preserve-3d;
+    }
+
+    /* Bookmark Jump Highlight Pulse Animation */
+    @keyframes bookmarkPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75), 0 0 40px -4px rgba(245, 158, 11, 0.45);
+        border-color: rgba(251, 191, 36, 0.9);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(245, 158, 11, 0), 0 0 48px -4px rgba(245, 158, 11, 0.35);
+        border-color: rgba(251, 191, 36, 0.65);
+      }
+      100% {
+        box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .bookmark-highlight .tilt-card {
+      animation: bookmarkPulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll-Driven 3D Entrance Animations */
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(1100px) rotateX(10deg) translateY(34px) scale(0.97);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center top;
+    }
+
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1);
+    }
+
+    /* Flat Mode (3D Depth: OFF) & Reduced Motion Overrides */
+    body.flat-mode .tilt-card,
+    body.flat-mode .tilt-card:hover {
+      transform: none !important;
+      transform-style: flat !important;
+    }
+
+    body.flat-mode .z-20-float,
+    body.flat-mode .z-32-float,
+    body.flat-mode .z-45-float {
+      transform: none !important;
+    }
+
+    body.flat-mode .tilt-glare {
+      display: none !important;
+    }
+
+    body.flat-mode .reveal-3d {
+      transform: translateY(12px);
+    }
+
+    body.flat-mode .reveal-3d.is-visible {
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-card,
+      .z-20-float,
+      .z-32-float,
+      .z-45-float {
+        transform: none !important;
+        transition: none !important;
+      }
+      .reveal-3d {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .bookmark-highlight .tilt-card {
+        animation: none !important;
+        border-color: rgba(251, 191, 36, 0.75) !important;
+      }
+    }
+
+    /* FAQ Accordion Transition */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Glowing Amber Button */
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 10px 28px -8px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-amber:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 14px 34px -6px rgba(245, 158, 11, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Toast Notification Transition */
+    #toast-container {
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #toast-container.toast-hidden {
+      opacity: 0;
+      transform: translate(-50%, 18px);
+      pointer-events: none;
+    }
+
+    #toast-container.toast-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07080c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- =========================================================
+       STICKY GLASSMORPHIC NAVIGATION BAR
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/[0.06] bg-[#07080c]/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo
+             To swap in a transparent PNG later, replace the inline <svg> below with:
+             <img src="vividha-logo.png" alt="Vividha Enterprise — the ai shop" class="h-11 w-auto object-contain drop-shadow-[0_2px_12px_rgba(245,158,11,0.35)]" />
+        -->
+        <a href="#top" aria-label="Vividha Enterprise — Back to top" class="flex items-center group focus:outline-none">
+          <svg
+            class="h-11 sm:h-[46px] w-auto transition-transform duration-300 group-hover:scale-[1.03] drop-shadow-[0_2px_12px_rgba(245,158,11,0.28)]"
+            viewBox="0 0 365 112"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Vividha Enterprise — the ai shop"
+          >
+            <defs>
+              <linearGradient id="vNavGoldMain" x1="12" y1="8" x2="110" y2="104" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="32%" stop-color="#f59e0b" />
+                <stop offset="72%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+              <linearGradient id="vNavGoldLight" x1="14" y1="10" x2="62" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fef3c7" />
+                <stop offset="50%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <linearGradient id="vNavGoldBevel" x1="56" y1="12" x2="128" y2="88" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="45%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#78350f" />
+              </linearGradient>
+              <linearGradient id="vNavWordGold" x1="140" y1="22" x2="352" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="45%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+
+            <!-- 3D-Beveled Metallic Gold "V" Left Arm -->
+            <polygon points="10,12 34,12 72,102 52,102" fill="url(#vNavGoldMain)" />
+            <polygon points="10,12 22,12 58,97 52,102" fill="url(#vNavGoldLight)" opacity="0.9" />
+            <polygon points="34,12 28,17 65,97 72,102" fill="#78350f" opacity="0.55" />
+
+            <!-- Neural-Network Brain tucked inside upper-left V-notch -->
+            <g stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M44,24 C40,18 48,12 55,15 C59,11 69,13 71,19 C77,20 79,28 74,33 C76,39 70,44 64,42 C60,46 51,45 48,40 C42,40 39,31 44,24 Z" fill="rgba(245,158,11,0.12)" />
+              <line x1="48" y1="24" x2="58" y2="27" />
+              <line x1="58" y1="27" x2="68" y2="22" />
+              <line x1="58" y1="27" x2="66" y2="35" />
+              <line x1="58" y1="27" x2="51" y2="36" />
+              <line x1="55" y1="15" x2="58" y2="27" />
+              <circle cx="48" cy="24" r="2.2" fill="#fde68a" stroke="none" />
+              <circle cx="58" cy="27" r="2.6" fill="#fef3c7" stroke="none" />
+              <circle cx="68" cy="22" r="2.2" fill="#fde68a" stroke="none" />
+              <circle cx="66" cy="35" r="2.2" fill="#fbbf24" stroke="none" />
+              <circle cx="51" cy="36" r="2.2" fill="#fbbf24" stroke="none" />
+              <circle cx="55" cy="15" r="2" fill="#fde68a" stroke="none" />
+              <!-- Vertical neural stems descending into V-notch -->
+              <path d="M51,43 L51,54 L56,59 L56,66" stroke-width="1.4" />
+              <path d="M58,44 L58,52 L63,57" stroke-width="1.4" />
+              <path d="M64,42 L64,49" stroke-width="1.4" />
+              <circle cx="56" cy="66" r="1.8" fill="#fbbf24" stroke="none" />
+              <circle cx="63" cy="57" r="1.8" fill="#fbbf24" stroke="none" />
+            </g>
+
+            <!-- 3D-Beveled Metallic Gold "V" Right Arm (Upper & Lower Segments) -->
+            <polygon points="88,12 112,12 91,56 76,43" fill="url(#vNavGoldMain)" />
+            <polygon points="88,12 97,12 82,46 76,43" fill="url(#vNavGoldLight)" opacity="0.85" />
+            <polygon points="73,67 86,79 72,102 62,88" fill="url(#vNavGoldMain)" />
+
+            <!-- Circuit-Board Traces on Inner Right Arm -->
+            <g stroke="#78350f" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.85">
+              <path d="M92,19 L84,36" />
+              <path d="M99,18 L90,38 L94,42" />
+              <circle cx="84" cy="36" r="1.8" fill="#fef3c7" stroke="#78350f" stroke-width="1" />
+              <circle cx="94" cy="42" r="1.8" fill="#fef3c7" stroke="#78350f" stroke-width="1" />
+              <path d="M76,74 L69,87" />
+              <path d="M81,79 L73,93" />
+              <circle cx="69" cy="87" r="1.6" fill="#fef3c7" stroke="#78350f" stroke-width="1" />
+            </g>
+
+            <!-- Bold Ascending Golden Zigzag Growth Arrow cutting across the V -->
+            <path
+              d="M57,68 L74,47 L92,63 L112,38 L103,32 L130,22 L124,50 L116,44 L92,76 L74,60 L63,75 Z"
+              fill="url(#vNavGoldBevel)"
+              stroke="#fef3c7"
+              stroke-width="0.9"
+              stroke-linejoin="round"
+            />
+            <!-- Inner arrow highlight -->
+            <path d="M60,68 L74,51 L92,67 L115,38 L126,26" stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+
+            <!-- Circuit-Board Traces along Lower-Right Edge -->
+            <g stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M83,97 L95,84 L109,84" />
+              <path d="M92,99 L104,88 L118,74" />
+              <path d="M101,94 L112,94" />
+              <circle cx="109" cy="84" r="2.2" fill="#07080c" stroke="#fde68a" stroke-width="1.4" />
+              <circle cx="118" cy="74" r="2.2" fill="#07080c" stroke="#fde68a" stroke-width="1.4" />
+              <circle cx="112" cy="94" r="2" fill="#07080c" stroke="#fde68a" stroke-width="1.4" />
+            </g>
+
+            <!-- Stacked Wordmark -->
+            <text
+              x="144"
+              y="47"
+              fill="url(#vNavWordGold)"
+              font-family="'Space Grotesk', sans-serif"
+              font-weight="700"
+              font-size="37"
+              letter-spacing="3.5"
+            >VIVIDHA</text>
+            <text
+              x="145"
+              y="75"
+              fill="#e2e8f0"
+              font-family="'Space Grotesk', sans-serif"
+              font-weight="500"
+              font-size="25.5"
+              letter-spacing="4.2"
+            >ENTERPRISE</text>
+            <text
+              x="146"
+              y="98"
+              fill="#fbbf24"
+              font-family="'Plus Jakarta Sans', sans-serif"
+              font-style="italic"
+              font-weight="500"
+              font-size="18.5"
+              letter-spacing="1.4"
+            >the ai shop</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Main navigation">
+          <a href="#academies" class="hover:text-amber-400 transition-colors">Academies</a>
+          <a href="#products" class="hover:text-amber-400 transition-colors">Software Products</a>
+          <a href="#commitments" class="hover:text-amber-400 transition-colors">Commitments</a>
+          <a href="#process" class="hover:text-amber-400 transition-colors">How It Works</a>
+          <a href="#faq" class="hover:text-amber-400 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Right Controls: 3D Toggle + CTA + Mobile Menu -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- 3D Depth Toggle -->
+          <button
+            id="toggle-3d-btn"
+            type="button"
+            aria-pressed="true"
+            title="Toggle 3D perspective, tilt, and WebGL motion"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-500/35 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-all cursor-pointer"
+          >
+            <span id="toggle-3d-dot" class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+            <span id="toggle-3d-label" class="whitespace-nowrap">3D Depth: ON</span>
+          </button>
+
+          <!-- Get in Touch CTA -->
+          <button
+            type="button"
+            data-enquiry="General Enquiry"
+            class="open-enquiry-btn hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-obsidian btn-amber cursor-pointer"
+          >
+            Get in Touch
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            class="lg:hidden p-2 rounded-xl border border-white/10 bg-white/5 text-slate-200 hover:text-amber-400 transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/[0.06] bg-[#0d1017]/95 backdrop-blur-xl px-4 py-4 space-y-1.5">
+      <a href="#academies" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">Academies</a>
+      <a href="#products" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">Software Products</a>
+      <a href="#commitments" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">Commitments</a>
+      <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">How It Works</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">FAQ</a>
+      <div class="pt-2">
+        <button
+          type="button"
+          data-enquiry="General Enquiry"
+          class="open-enquiry-btn w-full py-3 rounded-xl text-sm font-semibold text-obsidian btn-amber cursor-pointer"
+        >
+          Get in Touch
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. HERO SECTION WITH INTERACTIVE THREE.JS WEBGL SCENE
+  ========================================================== -->
+  <section id="top" class="relative min-h-screen flex flex-col justify-center pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden">
+    <!-- Full-bleed Three.js Canvas -->
+    <div id="hero-canvas-container" class="absolute inset-0 z-0 pointer-events-none">
+      <canvas id="hero-3d-canvas" class="w-full h-full block"></canvas>
+    </div>
+
+    <!-- Subtle Radial Vignette for Text Legibility -->
+    <div class="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(7,8,12,0.25)_0%,rgba(7,8,12,0.84)_72%,#07080c_100%)]"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl">
+        <!-- Eyebrow Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 backdrop-blur-md mb-6 shadow-[0_0_24px_-6px_rgba(245,158,11,0.4)]">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="text-xs font-semibold tracking-[0.18em] uppercase text-amber-300">VIVIDHA ENTERPRISE ECOSYSTEM</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-white mb-6">
+          Build the capability.
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 mt-1">
+            Run it on better tools.
+          </span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300/95 leading-relaxed max-w-2xl mb-9">
+          Vividha Enterprise is an integrated ecosystem combining executive and workforce capability building through <strong class="text-white font-semibold">AccelPro Academy</strong> with focused, purpose-built software products—so teams can master modern AI, technology, leadership, finance, and growth, then execute directly on tools built for the same practical outcomes.
+        </p>
+
+        <!-- Primary Dual CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-14">
+          <a
+            href="#academies"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-semibold text-obsidian btn-amber"
+          >
+            <span>Explore AccelPro Academy</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a
+            href="https://accelpro.academy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-semibold text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] hover:border-amber-400/45 backdrop-blur-md transition-all"
+          >
+            <span>Visit accelpro.academy ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating 3D Glass Ecosystem Overview Bar -->
+      <div class="tilt-wrapper max-w-4xl">
+        <div class="tilt-card glass-panel rounded-2xl p-5 sm:p-6 grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6">
+          <div class="tilt-glare"></div>
+          <div class="z-20-float relative">
+            <div class="text-xs uppercase tracking-widest text-amber-400/90 font-semibold mb-1">Capability Arm</div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white">5 Academy Tracks</div>
+          </div>
+          <div class="z-20-float relative md:border-l md:border-white/10 md:pl-6">
+            <div class="text-xs uppercase tracking-widest text-emerald-400/90 font-semibold mb-1">Software Suite</div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white">5 Focused Products</div>
+          </div>
+          <div class="z-20-float relative md:border-l md:border-white/10 md:pl-6">
+            <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-1">Live Platforms</div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white">Affiqube &amp; Longwave</div>
+          </div>
+          <div class="z-20-float relative md:border-l md:border-white/10 md:pl-6">
+            <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-1">Engagement</div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white">Individuals &amp; Teams</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. ACCELPRO ACADEMY SECTION (#academies)
+  ========================================================== -->
+  <section id="academies" class="relative py-20 sm:py-28 bg-grid-pattern border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header + Direct External Link -->
+      <div class="reveal-3d flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-3">
+            <span class="w-6 h-[1px] bg-amber-400"></span>
+            AccelPro Academy
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4">
+            Practitioner-led learning designed around real work.
+          </h2>
+          <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed">
+            Five specialized tracks built for working professionals and corporate teams. Jump directly to a track below or visit the main AccelPro Academy portal.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a
+            href="https://accelpro.academy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-obsidian btn-amber"
+          >
+            <span>Visit AccelPro Academy ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- In-Page Bookmark Quick-Jump Bar + Category Filter Pills -->
+      <div class="reveal-3d glass-panel rounded-2xl p-4 sm:p-5 mb-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <!-- Bookmark Quick-Jump Links -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mr-1">Jump to Track:</span>
+          <a href="#track-growth" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Growth Track</a>
+          <a href="#track-applied-ai" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Applied AI Track</a>
+          <a href="#track-leadership" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Leadership Track</a>
+          <a href="#track-tech" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Tech Track</a>
+          <a href="#track-finance" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Finance Track</a>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-3 xl:pt-0 border-t xl:border-t-0 border-white/[0.08]" role="group" aria-label="Filter academy tracks by category">
+          <button type="button" data-cat="all" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-amber-500 text-obsidian shadow-md">All</button>
+          <button type="button" data-cat="business-growth" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">Business &amp; Growth</button>
+          <button type="button" data-cat="ai-tech" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">AI &amp; Tech</button>
+          <button type="button" data-cat="leadership-finance" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">Leadership &amp; Finance</button>
+        </div>
+      </div>
+
+      <!-- 5 Academy Track 3D Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <!-- Track 1: Growth Track -->
+        <div id="track-growth" class="track-anchor academy-card-item reveal-3d tilt-wrapper" data-category="business-growth">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-5 z-32-float">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  Business &amp; Growth
+                </span>
+                <span class="text-xs font-mono text-slate-500">01 / 05</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">
+                Growth Track
+              </h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6 z-20-float">
+                Build modern customer acquisition, AI-enabled affiliate marketing, and digital monetisation systems engineered for measurable revenue impact.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-8 z-32-float">
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Marketers</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Founders</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Growth Teams</span>
+              </div>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
+              <a
+                href="https://accelpro.academy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                Visit AccelPro Academy ↗
+              </a>
+              <button
+                type="button"
+                data-enquiry="AccelPro Academy — Growth Track"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+              >
+                Enquire
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Track 2: Applied AI Track -->
+        <div id="track-applied-ai" class="track-anchor academy-card-item reveal-3d tilt-wrapper" data-category="ai-tech">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-5 z-32-float">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  AI &amp; Tech
+                </span>
+                <span class="text-xs font-mono text-slate-500">02 / 05</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">
+                Applied AI Track
+              </h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6 z-20-float">
+                Deploy AI confidently in everyday decisions, workflow automation, and role-specific delivery—without requiring a coding background.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-8 z-32-float">
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Non-Tech Executives</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Project Managers</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Specialists</span>
+              </div>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
+              <a
+                href="https://accelpro.academy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                Visit AccelPro Academy ↗
+              </a>
+              <button
+                type="button"
+                data-enquiry="AccelPro Academy — Applied AI Track"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+              >
+                Enquire
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Track 3: Leadership Track -->
+        <div id="track-leadership" class="track-anchor academy-card-item reveal-3d tilt-wrapper" data-category="leadership-finance">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-5 z-32-float">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  Leadership &amp; Finance
+                </span>
+                <span class="text-xs font-mono text-slate-500">03 / 05</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">
+                Leadership Track
+              </h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6 z-20-float">
+                Strengthen executive judgement, cross-functional ownership, and manager-led capability to guide high-performing teams through change.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-8 z-32-float">
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">People Managers</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Senior Leaders</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Corporate Teams</span>
+              </div>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
+              <a
+                href="https://accelpro.academy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                Visit AccelPro Academy ↗
+              </a>
+              <button
+                type="button"
+                data-enquiry="AccelPro Academy — Leadership Track"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+              >
+                Enquire
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Track 4: Tech Track -->
+        <div id="track-tech" class="track-anchor academy-card-item reveal-3d tilt-wrapper" data-category="ai-tech">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-5 z-32-float">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  AI &amp; Tech
+                </span>
+                <span class="text-xs font-mono text-slate-500">04 / 05</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">
+                Tech Track
+              </h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6 z-20-float">
+                Turn data analytics, machine learning, and data engineering into job-ready technical capability grounded in production architecture.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-8 z-32-float">
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Data Analysts</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Engineers</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">ML Practitioners</span>
+              </div>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
+              <a
+                href="https://accelpro.academy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                Visit AccelPro Academy ↗
+              </a>
+              <button
+                type="button"
+                data-enquiry="AccelPro Academy — Tech Track"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+              >
+                Enquire
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Track 5: Finance Track -->
+        <div id="track-finance" class="track-anchor academy-card-item reveal-3d tilt-wrapper md:col-span-2 lg:col-span-2" data-category="leadership-finance">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-3 mb-5 z-32-float">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  Leadership &amp; Finance
+                </span>
+                <span class="text-xs font-mono text-slate-500">05 / 05</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">
+                Finance Track
+              </h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl z-20-float">
+                Build modern financial, fintech, and investment banking transaction capability tailored for today's fast-evolving capital and digital finance markets.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-8 z-32-float">
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Fintech Professionals</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Finance Analysts</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Investment Banking</span>
+              </div>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
+              <a
+                href="https://accelpro.academy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                Visit AccelPro Academy ↗
+              </a>
+              <button
+                type="button"
+                data-enquiry="AccelPro Academy — Finance Track"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+              >
+                Enquire
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. SOFTWARE PRODUCTS SECTION (#products)
+  ========================================================== -->
+  <section id="products" class="relative py-20 sm:py-28 border-t border-white/[0.06] bg-gradient-to-b from-[#07080c] via-[#0d1017] to-[#07080c]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header + Stage Filter Pills -->
+      <div class="reveal-3d flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-3">
+            <span class="w-6 h-[1px] bg-amber-400"></span>
+            Software Products
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4">
+            Focused software built for real execution.
+          </h2>
+          <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed">
+            Each product is built to stand on its own or connect seamlessly with the rest of your workflow. Explore our live platforms today or join early access for upcoming releases.
+          </p>
+        </div>
+
+        <!-- Stage Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter software products by stage">
+          <button type="button" data-stage-filter="all" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-amber-500 text-obsidian shadow-md">
+            All (5)
+          </button>
+          <button type="button" data-stage-filter="live" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-emerald-400/40 hover:text-white">
+            Live (2)
+          </button>
+          <button type="button" data-stage-filter="development" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">
+            In Development (3)
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Software Product 3D Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <!-- Product 1: Affiqube (LIVE) -->
+        <div class="software-card-item reveal-3d tilt-wrapper" data-stage="live">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between border-emerald-500/20">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-5 z-32-float">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Affiliate Marketing</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 shadow-[0_0_18px_-4px_rgba(16,185,129,0.65)]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  LIVE
+                </span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">Affiqube</h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-5 z-20-float">
+                An affiliate marketing programme and automation platform. Choose a niche, select an offer, and map a working conversion funnel.
+              </p>
+              <p class="text-xs font-medium text-amber-300/90 mb-6 z-20-float">
+                For online-income builders &amp; growth marketers.
+              </p>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] z-32-float">
+              <a
+                href="https://affiqube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                <span>Visit Affiqube ↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product 2: Longwave (LIVE) -->
+        <div class="software-card-item reveal-3d tilt-wrapper" data-stage="live">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between border-emerald-500/20">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-5 z-32-float">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">AI Agents OS</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 shadow-[0_0_18px_-4px_rgba(16,185,129,0.65)]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  LIVE
+                </span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">Longwave</h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-5 z-20-float">
+                An operating system for agent-run companies. Orchestrate and run multiple AI agents seamlessly across your machines and the cloud.
+              </p>
+              <p class="text-xs font-medium text-amber-300/90 mb-6 z-20-float">
+                For founders &amp; engineering teams.
+              </p>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] z-32-float">
+              <a
+                href="https://longwave.run/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+              >
+                <span>Visit Longwave ↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product 3: Neo Digital Store (IN DEVELOPMENT) -->
+        <div class="software-card-item reveal-3d tilt-wrapper" data-stage="development">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-5 z-32-float">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Digital Products</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/35">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  IN DEVELOPMENT
+                </span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">Neo Digital Store</h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-5 z-20-float">
+                Ready-to-use digital products, templates, and practical operational assets designed for professionals and small businesses.
+              </p>
+              <p class="text-xs font-medium text-slate-400 mb-6 z-20-float">
+                For individuals &amp; small businesses.
+              </p>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] z-32-float">
+              <a
+                href="#"
+                data-enquiry="Neo Digital Store (Early Access)"
+                class="open-enquiry-btn inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-amber-300 transition-colors"
+              >
+                <span>Join Early Access →</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product 4: Clientala (IN DEVELOPMENT) -->
+        <div class="software-card-item reveal-3d tilt-wrapper" data-stage="development">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-5 z-32-float">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">CRM &amp; Funnels</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/35">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  IN DEVELOPMENT
+                </span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">Clientala</h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-5 z-20-float">
+                Modular CRM and AI funnel software built for agencies and growing businesses—adopt modules separately or together as you scale.
+              </p>
+              <p class="text-xs font-medium text-slate-400 mb-6 z-20-float">
+                For agencies &amp; small businesses.
+              </p>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] z-32-float">
+              <a
+                href="#"
+                data-enquiry="Clientala (Early Access)"
+                class="open-enquiry-btn inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-amber-300 transition-colors"
+              >
+                <span>Join Early Access →</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Product 5: SupportCanvas (IN DEVELOPMENT) -->
+        <div class="software-card-item reveal-3d tilt-wrapper md:col-span-2 lg:col-span-2" data-stage="development">
+          <article class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-5 z-32-float">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">AI Support</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/35">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  IN DEVELOPMENT
+                </span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-3 z-45-float">SupportCanvas</h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-5 max-w-2xl z-20-float">
+                An intelligent AI support agent designed to resolve customer queries autonomously—engineered to run standalone or plug directly into Clientala.
+              </p>
+              <p class="text-xs font-medium text-slate-400 mb-6 z-20-float">
+                For support teams &amp; small businesses.
+              </p>
+            </div>
+            <div class="relative z-10 pt-4 border-t border-white/[0.08] z-32-float">
+              <a
+                href="#"
+                data-enquiry="SupportCanvas (Early Access)"
+                class="open-enquiry-btn inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-amber-300 transition-colors"
+              >
+                <span>Join Early Access →</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. OUR 4 COMMITMENTS SECTION (#commitments)
+  ========================================================== -->
+  <section id="commitments" class="relative py-20 sm:py-28 bg-grid-pattern border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-3d max-w-2xl mb-14">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-3">
+          <span class="w-6 h-[1px] bg-amber-400"></span>
+          Our 4 Commitments
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4">
+          Principles that anchor every programme and product.
+        </h2>
+        <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed">
+          We bridge the gap between generic advice and complex software by holding ourselves to four clear standards.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Commitment 01 -->
+        <div class="reveal-3d tilt-wrapper">
+          <div class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="font-display text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-amber-300 to-amber-600 mb-5 z-32-float">01</div>
+              <h3 class="font-display text-xl font-bold text-white mb-3 z-45-float">Practical Outcomes Over Theory</h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed z-20-float">
+                Every curriculum and software feature starts with the real-world operational challenge you need to solve—never abstract fluff.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commitment 02 -->
+        <div class="reveal-3d tilt-wrapper">
+          <div class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="font-display text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-amber-300 to-amber-600 mb-5 z-32-float">02</div>
+              <h3 class="font-display text-xl font-bold text-white mb-3 z-45-float">Built for Real-World Scale</h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed z-20-float">
+                Whether upskilling an entire department or deploying AI agents across cloud workflows, our systems are engineered to grow with you.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commitment 03 -->
+        <div class="reveal-3d tilt-wrapper">
+          <div class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="font-display text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-amber-300 to-amber-600 mb-5 z-32-float">03</div>
+              <h3 class="font-display text-xl font-bold text-white mb-3 z-45-float">Transparent &amp; Long-Term Partnerships</h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed z-20-float">
+                We state plainly what is live and what is in development, recommending only the academy track or product that genuinely fits.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commitment 04 -->
+        <div class="reveal-3d tilt-wrapper">
+          <div class="tilt-card glass-panel rounded-3xl p-7 h-full flex flex-col justify-between">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="font-display text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-amber-300 to-amber-600 mb-5 z-32-float">04</div>
+              <h3 class="font-display text-xl font-bold text-white mb-3 z-45-float">Continuous Innovation</h3>
+              <p class="text-slate-300/90 text-sm leading-relaxed z-20-float">
+                As AI, automation, and digital markets evolve, our learning tracks and software suite evolve in lockstep so your team stays ahead.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. 3-STEP ONBOARDING FLOW SECTION (#process)
+  ========================================================== -->
+  <section id="process" class="relative py-20 sm:py-28 border-t border-white/[0.06] bg-gradient-to-b from-[#07080c] to-[#0d1017]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-3d max-w-2xl mb-16">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-3">
+          <span class="w-6 h-[1px] bg-amber-400"></span>
+          How It Works
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+          Three clear steps to get started.
+        </h2>
+      </div>
+
+      <!-- 3 Elevated 3D Step Cards -->
+      <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <!-- Desktop Connector Line -->
+        <div class="hidden lg:block absolute top-1/2 left-12 right-12 h-[2px] -translate-y-1/2 bg-gradient-to-r from-amber-500/20 via-amber-400/60 to-amber-500/20 pointer-events-none z-0"></div>
+
+        <!-- Step 01 -->
+        <div class="reveal-3d tilt-wrapper relative z-10">
+          <div class="tilt-card glass-panel rounded-3xl p-8 h-full">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center font-display font-bold text-amber-300 text-lg mb-6 z-32-float">
+                01
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-3 z-45-float">Discover &amp; Align</h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed z-20-float">
+                Share your role, team objectives, or business bottlenecks. We listen first and align on the exact capability or software outcome you need.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="reveal-3d tilt-wrapper relative z-10">
+          <div class="tilt-card glass-panel rounded-3xl p-8 h-full">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center font-display font-bold text-amber-300 text-lg mb-6 z-32-float">
+                02
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-3 z-45-float">Tailor &amp; Deploy</h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed z-20-float">
+                We map the right AccelPro Academy track, corporate cohort, or live software product—and deploy it with structured, hands-on guidance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="reveal-3d tilt-wrapper relative z-10">
+          <div class="tilt-card glass-panel rounded-3xl p-8 h-full">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center font-display font-bold text-amber-300 text-lg mb-6 z-32-float">
+                03
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-3 z-45-float">Scale &amp; Sustain</h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed z-20-float">
+                Apply new skills directly in daily work and expand across modular software tools as your team's maturity and operational needs grow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Strip (Enquiry + Placeholder Booking & WhatsApp) -->
+      <div class="reveal-3d mt-14 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 border-amber-500/20">
+        <div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">Ready to explore the right fit?</h3>
+          <p class="text-sm text-slate-300/90">Start with a quick enquiry, or check our upcoming direct booking channels.</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            data-enquiry="General Enquiry"
+            class="open-enquiry-btn px-6 py-3 rounded-xl text-sm font-semibold text-obsidian btn-amber cursor-pointer"
+          >
+            Open Enquiry Form
+          </button>
+          <a
+            href="#"
+            data-toast="Booking link coming soon — please use the Enquiry form below"
+            class="toast-trigger px-5 py-3 rounded-xl text-sm font-semibold text-white bg-white/[0.06] border border-white/15 hover:border-amber-400/45 transition-all"
+          >
+            Book a Discovery Call
+          </a>
+          <a
+            href="#"
+            data-toast="WhatsApp link coming soon — please use the Enquiry form below"
+            class="toast-trigger px-5 py-3 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 hover:bg-emerald-500/20 transition-all"
+          >
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FAQ SECTION (#faq)
+  ========================================================== -->
+  <section id="faq" class="relative py-20 sm:py-28 border-t border-white/[0.06] bg-[#07080c]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-3d text-center mb-14">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-400 mb-3">
+          FAQ
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Q1 -->
+        <div class="faq-item reveal-3d glass-panel rounded-2xl overflow-hidden" data-open="true">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
+            <span class="font-display text-base sm:text-lg font-semibold text-white">What is AccelPro Academy and what tracks are available?</span>
+            <svg class="faq-chevron w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-6 text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                AccelPro Academy is the executive and workforce learning arm of Vividha Enterprise. It offers five practitioner-led tracks: Growth, Applied AI, Leadership, Tech, and Finance. You can explore the full portal at <a href="https://accelpro.academy/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline hover:text-amber-300">accelpro.academy</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item reveal-3d glass-panel rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
+            <span class="font-display text-base sm:text-lg font-semibold text-white">Which Vividha Enterprise software products are live right now?</span>
+            <svg class="faq-chevron w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-6 text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                Two of our flagship products are live today: <a href="https://affiqube.com/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline hover:text-amber-300">Affiqube</a> (our affiliate marketing and funnel automation platform) and <a href="https://longwave.run/" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline hover:text-amber-300">Longwave</a> (our AI agent operating system for founders and engineering teams).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item reveal-3d glass-panel rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
+            <span class="font-display text-base sm:text-lg font-semibold text-white">How can I get early access to Neo Digital Store, Clientala, or SupportCanvas?</span>
+            <svg class="faq-chevron w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-6 text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                Neo Digital Store, Clientala, and SupportCanvas are currently in active development. Click "Join Early Access" on any of their cards in the Software Products section to register your interest via our Enquiry form and be notified as soon as beta access opens.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item reveal-3d glass-panel rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
+            <span class="font-display text-base sm:text-lg font-semibold text-white">Do you offer customised corporate training for teams?</span>
+            <svg class="faq-chevron w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-6 text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                Yes. AccelPro Academy serves both individual professionals and corporate organisations. We tailor programme scope, delivery mode, and hands-on projects to match your team's role, industry context, and business goals.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-item reveal-3d glass-panel rounded-2xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
+            <span class="font-display text-base sm:text-lg font-semibold text-white">How do I get started with Vividha Enterprise?</span>
+            <svg class="faq-chevron w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-6 text-sm sm:text-base text-slate-300/90 leading-relaxed">
+                Click "Get in Touch" in the navigation bar or "Enquire" on any track or product card. Tell us your goal, and we will respond with a clear, honest recommendation on the best next step.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. FOOTER
+  ========================================================== -->
+  <footer class="border-t border-white/[0.08] bg-[#050609] py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/[0.06]">
+        <!-- Brand Column -->
+        <div>
+          <a href="#top" aria-label="Vividha Enterprise — Back to top" class="inline-block mb-4 group focus:outline-none">
+            <svg
+              class="h-[52px] w-auto transition-transform duration-300 group-hover:scale-[1.03] drop-shadow-[0_2px_14px_rgba(245,158,11,0.3)]"
+              viewBox="0 0 365 112"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Vividha Enterprise — the ai shop"
+            >
+              <defs>
+                <linearGradient id="vFootGoldMain" x1="12" y1="8" x2="110" y2="104" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fde68a" />
+                  <stop offset="32%" stop-color="#f59e0b" />
+                  <stop offset="72%" stop-color="#d97706" />
+                  <stop offset="100%" stop-color="#92400e" />
+                </linearGradient>
+                <linearGradient id="vFootGoldLight" x1="14" y1="10" x2="62" y2="96" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef3c7" />
+                  <stop offset="50%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+                <linearGradient id="vFootGoldBevel" x1="56" y1="12" x2="128" y2="88" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="45%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#78350f" />
+                </linearGradient>
+                <linearGradient id="vFootWordGold" x1="140" y1="22" x2="352" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fde68a" />
+                  <stop offset="45%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+
+              <!-- 3D-Beveled Metallic Gold "V" Left Arm -->
+              <polygon points="10,12 34,12 72,102 52,102" fill="url(#vFootGoldMain)" />
+              <polygon points="10,12 22,12 58,97 52,102" fill="url(#vFootGoldLight)" opacity="0.9" />
+              <polygon points="34,12 28,17 65,97 72,102" fill="#78350f" opacity="0.55" />
+
+              <!-- Neural-Network Brain tucked inside upper-left V-notch -->
+              <g stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M44,24 C40,18 48,12 55,15 C59,11 69,13 71,19 C77,20 79,28 74,33 C76,39 70,44 64,42 C60,46 51,45 48,40 C42,40 39,31 44,24 Z" fill="rgba(245,158,11,0.12)" />
+                <line x1="48" y1="24" x2="58" y2="27" />
+                <line x1="58" y1="27" x2="68" y2="22" />
+                <line x1="58" y1="27" x2="66" y2="35" />
+                <line x1="58" y1="27" x2="51" y2="36" />
+                <line x1="55" y1="15" x2="58" y2="27" />
+                <circle cx="48" cy="24" r="2.2" fill="#fde68a" stroke="none" />
+                <circle cx="58" cy="27" r="2.6" fill="#fef3c7" stroke="none" />
+                <circle cx="68" cy="22" r="2.2" fill="#fde68a" stroke="none" />
+                <circle cx="66" cy="35" r="2.2" fill="#fbbf24" stroke="none" />
+                <circle cx="51" cy="36" r="2.2" fill="#fbbf24" stroke="none" />
+                <circle cx="55" cy="15" r="2" fill="#fde68a" stroke="none" />
+                <path d="M51,43 L51,54 L56,59 L56,66" stroke-width="1.4" />
+                <path d="M58,44 L58,52 L63,57" stroke-width="1.4" />
+                <path d="M64,42 L64,49" stroke-width="1.4" />
+                <circle cx="56" cy="66" r="1.8" fill="#fbbf24" stroke="none" />
+                <circle cx="63" cy="57" r="1.8" fill="#fbbf24" stroke="none" />
+              </g>
+
+              <!-- 3D-Beveled Metallic Gold "V" Right Arm -->
+              <polygon points="88,12 112,12 91,56 76,43" fill="url(#vFootGoldMain)" />
+              <polygon points="88,12 97,12 82,46 76,43" fill="url(#vFootGoldLight)" opacity="0.85" />
+              <polygon points="73,67 86,79 72,102 62,88" fill="url(#vFootGoldMain)" />
+
+              <!-- Circuit-Board Traces on Inner Right Arm -->
+              <g stroke="#78350f" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.85">
+                <path d="M92,19 L84,36" />
+                <path d="M99,18 L90,38 L94,42" />
+                <circle cx="84" cy="36" r="1.8" fill="#fef3c7" stroke="#78350f" stroke-width="1" />
+                <circle cx="94" cy="42" r="1.8" fill="#fef3c7" stroke="#78350f" stroke-width="1" />
+                <path d="M76,74 L69,87" />
+                <path d="M81,79 L73,93" />
+                <circle cx="69" cy="87" r="1.6" fill="#fef3c7" stroke="#78350f" stroke-width="1" />
+              </g>
+
+              <!-- Bold Ascending Golden Zigzag Growth Arrow -->
+              <path
+                d="M57,68 L74,47 L92,63 L112,38 L103,32 L130,22 L124,50 L116,44 L92,76 L74,60 L63,75 Z"
+                fill="url(#vFootGoldBevel)"
+                stroke="#fef3c7"
+                stroke-width="0.9"
+                stroke-linejoin="round"
+              />
+              <path d="M60,68 L74,51 L92,67 L115,38 L126,26" stroke="#fef3c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+
+              <!-- Circuit-Board Traces along Lower-Right Edge -->
+              <g stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M83,97 L95,84 L109,84" />
+                <path d="M92,99 L104,88 L118,74" />
+                <path d="M101,94 L112,94" />
+                <circle cx="109" cy="84" r="2.2" fill="#050609" stroke="#fde68a" stroke-width="1.4" />
+                <circle cx="118" cy="74" r="2.2" fill="#050609" stroke="#fde68a" stroke-width="1.4" />
+                <circle cx="112" cy="94" r="2" fill="#050609" stroke="#fde68a" stroke-width="1.4" />
+              </g>
+
+              <!-- Stacked Wordmark -->
+              <text
+                x="144"
+                y="47"
+                fill="url(#vFootWordGold)"
+                font-family="'Space Grotesk', sans-serif"
+                font-weight="700"
+                font-size="37"
+                letter-spacing="3.5"
+              >VIVIDHA</text>
+              <text
+                x="145"
+                y="75"
+                fill="#e2e8f0"
+                font-family="'Space Grotesk', sans-serif"
+                font-weight="500"
+                font-size="25.5"
+                letter-spacing="4.2"
+              >ENTERPRISE</text>
+              <text
+                x="146"
+                y="98"
+                fill="#fbbf24"
+                font-family="'Plus Jakarta Sans', sans-serif"
+                font-style="italic"
+                font-weight="500"
+                font-size="18.5"
+                letter-spacing="1.4"
+              >the ai shop</text>
+            </svg>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Build the capability. Run it on better tools. Executive &amp; workforce capability building paired with focused software products.
+          </p>
+          <p class="text-xs text-slate-500">Kolkata · Bengaluru</p>
+        </div>
+
+        <!-- Academy Bookmarks Column -->
+        <div>
+          <h4 class="font-display text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4">AccelPro Academy</h4>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="https://accelpro.academy/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-medium transition-colors">accelpro.academy ↗</a></li>
+            <li><a href="#track-growth" class="track-bookmark-link hover:text-amber-400 transition-colors">Growth Track</a></li>
+            <li><a href="#track-applied-ai" class="track-bookmark-link hover:text-amber-400 transition-colors">Applied AI Track</a></li>
+            <li><a href="#track-leadership" class="track-bookmark-link hover:text-amber-400 transition-colors">Leadership Track</a></li>
+            <li><a href="#track-tech" class="track-bookmark-link hover:text-amber-400 transition-colors">Tech Track</a></li>
+            <li><a href="#track-finance" class="track-bookmark-link hover:text-amber-400 transition-colors">Finance Track</a></li>
+          </ul>
+        </div>
+
+        <!-- Software Products Column -->
+        <div>
+          <h4 class="font-display text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4">Software Products</h4>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li><a href="https://affiqube.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">Affiqube ↗</a></li>
+            <li><a href="https://longwave.run/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">Longwave ↗</a></li>
+            <li><a href="#products" class="hover:text-amber-400 transition-colors">Neo Digital Store</a></li>
+            <li><a href="#products" class="hover:text-amber-400 transition-colors">Clientala</a></li>
+            <li><a href="#products" class="hover:text-amber-400 transition-colors">SupportCanvas</a></li>
+          </ul>
+        </div>
+
+        <!-- Socials & Legal Column -->
+        <div>
+          <h4 class="font-display text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4">Connect &amp; Legal</h4>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <a href="#" data-toast="LinkedIn page coming soon" class="toast-trigger px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all">LinkedIn</a>
+            <a href="#" data-toast="YouTube channel coming soon" class="toast-trigger px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all">YouTube</a>
+            <a href="#" data-toast="X profile coming soon" class="toast-trigger px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all">X</a>
+            <a href="#" data-toast="Instagram profile coming soon" class="toast-trigger px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all">Instagram</a>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#" data-toast="Privacy Policy coming soon" class="toast-trigger hover:text-amber-300 transition-colors">Privacy Policy</a></li>
+            <li><a href="#" data-toast="Terms of Service coming soon" class="toast-trigger hover:text-amber-300 transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="footer-year"></span> Vividha Enterprise. All rights reserved.</p>
+        <p>AccelPro Academy &amp; Focused Software Ecosystem</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE 3D GLASS ENQUIRY MODAL
+  ========================================================== -->
+  <div
+    id="enquiry-modal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border-amber-500/30 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9)] max-h-[92vh] overflow-y-auto">
+      <!-- Close Button -->
+      <button
+        id="close-modal-btn"
+        type="button"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Form View -->
+      <div id="modal-form-view">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber-400 mb-2">
+          Get in Touch
+        </div>
+        <h3 id="modal-title" class="font-display text-2xl font-bold text-white mb-2">Start a Conversation</h3>
+        <p class="text-sm text-slate-300/90 mb-5">
+          Share your goal below and we will follow up with a clear recommendation.
+        </p>
+
+        <!-- Placeholder Quick-Contact Buttons inside Modal -->
+        <div class="grid grid-cols-2 gap-2.5 mb-5">
+          <a
+            href="#"
+            data-toast="Booking link coming soon — please use the Enquiry form below"
+            class="toast-trigger flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/40 hover:text-amber-300 transition-all"
+          >
+            Book a Discovery Call
+          </a>
+          <a
+            href="#"
+            data-toast="WhatsApp link coming soon — please use the Enquiry form below"
+            class="toast-trigger flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 hover:bg-emerald-500/20 transition-all"
+          >
+            WhatsApp Us
+          </a>
+        </div>
+
+        <form id="enquiry-form" class="space-y-4">
+          <div>
+            <label for="enquiry-topic" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Academy Track or Product
+            </label>
+            <select
+              id="enquiry-topic"
+              name="topic"
+              class="w-full rounded-xl bg-[#07080c] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+            >
+              <option value="General Enquiry">General Enquiry</option>
+              <optgroup label="AccelPro Academy Tracks">
+                <option value="AccelPro Academy — Growth Track">AccelPro Academy — Growth Track</option>
+                <option value="AccelPro Academy — Applied AI Track">AccelPro Academy — Applied AI Track</option>
+                <option value="AccelPro Academy — Leadership Track">AccelPro Academy — Leadership Track</option>
+                <option value="AccelPro Academy — Tech Track">AccelPro Academy — Tech Track</option>
+                <option value="AccelPro Academy — Finance Track">AccelPro Academy — Finance Track</option>
+              </optgroup>
+              <optgroup label="Software Products (Early Access)">
+                <option value="Neo Digital Store (Early Access)">Neo Digital Store (Early Access)</option>
+                <option value="Clientala (Early Access)">Clientala (Early Access)</option>
+                <option value="SupportCanvas (Early Access)">SupportCanvas (Early Access)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="enquiry-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Your Name</label>
+              <input
+                id="enquiry-name"
+                type="text"
+                required
+                placeholder="e.g. Rohan Sen"
+                class="w-full rounded-xl bg-[#07080c] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+              />
+            </div>
+            <div>
+              <label for="enquiry-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Work Email</label>
+              <input
+                id="enquiry-email"
+                type="email"
+                required
+                placeholder="you@company.com"
+                class="w-full rounded-xl bg-[#07080c] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="enquiry-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              How can we help?
+            </label>
+            <textarea
+              id="enquiry-message"
+              rows="3"
+              required
+              placeholder="Share your role, team size, or the practical outcome you're aiming for..."
+              class="w-full rounded-xl bg-[#07080c] border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-xl text-sm font-semibold text-obsidian btn-amber cursor-pointer"
+          >
+            Send Enquiry
+          </button>
+        </form>
+      </div>
+
+      <!-- Modal Success Confirmation View -->
+      <div id="modal-success-view" class="hidden text-center py-6">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-white mb-2">Enquiry Received</h3>
+        <p id="modal-success-text" class="text-sm text-slate-300/90 leading-relaxed mb-6">
+          Thank you. Your enquiry has been recorded and our team will reach out shortly.
+        </p>
+        <button
+          id="modal-done-btn"
+          type="button"
+          class="px-6 py-3 rounded-xl text-sm font-semibold text-obsidian btn-amber cursor-pointer"
+        >
+          Back to Vividha Enterprise
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SLEEK NON-INTRUSIVE TOAST NOTIFICATION
+  ========================================================== -->
+  <div
+    id="toast-container"
+    role="status"
+    aria-live="polite"
+    class="toast-hidden fixed bottom-6 left-1/2 z-[120] max-w-md w-[calc(100%-2rem)]"
+  >
+    <div class="glass-panel rounded-2xl px-5 py-3.5 border-amber-500/40 shadow-[0_18px_45px_-10px_rgba(0,0,0,0.9)] flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0 shadow-[0_0_10px_#fbbf24]"></span>
+      <p id="toast-message" class="text-xs sm:text-sm font-medium text-slate-100 leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: THREE.JS HERO, 3D TILT, BOOKMARKS, FILTERS & TOASTS
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Dynamic Footer Year
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Respect prefers-reduced-motion
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let is3DEnabled = !prefersReducedMotion;
+
+      // ---------------------------------------------------------
+      // 1. 3D DEPTH ON/OFF TOGGLE
+      // ---------------------------------------------------------
+      const toggle3DBtn = document.getElementById('toggle-3d-btn');
+      const toggle3DDot = document.getElementById('toggle-3d-dot');
+      const toggle3DLabel = document.getElementById('toggle-3d-label');
+
+      function apply3DState() {
+        if (is3DEnabled) {
+          document.body.classList.remove('flat-mode');
+          toggle3DBtn.setAttribute('aria-pressed', 'true');
+          toggle3DLabel.textContent = '3D Depth: ON';
+          toggle3DDot.className = 'w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]';
+          toggle3DBtn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-500/35 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-all cursor-pointer';
+        } else {
+          document.body.classList.add('flat-mode');
+          toggle3DBtn.setAttribute('aria-pressed', 'false');
+          toggle3DLabel.textContent = '3D Depth: OFF';
+          toggle3DDot.className = 'w-2 h-2 rounded-full bg-slate-500';
+          toggle3DBtn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-400 hover:text-white transition-all cursor-pointer';
+        }
+      }
+
+      apply3DState();
+      toggle3DBtn.addEventListener('click', () => {
+        is3DEnabled = !is3DEnabled;
+        apply3DState();
+      });
+
+      // ---------------------------------------------------------
+      // 2. MOBILE NAVIGATION MENU
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 3. CUSTOM CSS 3D TILT & GLARE ENGINE
+      // ---------------------------------------------------------
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      const MAX_TILT = 8.5;
+
+      tiltCards.forEach((card) => {
+        const glare = card.querySelector('.tilt-glare');
+
+        card.addEventListener('mousemove', (e) => {
+          if (!is3DEnabled) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const percentX = x / rect.width;
+          const percentY = y / rect.height;
+
+          const rotateY = (percentX - 0.5) * (MAX_TILT * 2);
+          const rotateX = (0.5 - percentY) * (MAX_TILT * 2);
+
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+
+          if (glare) {
+            glare.style.setProperty('--mx', `${(percentX * 100).toFixed(1)}%`);
+            glare.style.setProperty('--my', `${(percentY * 100).toFixed(1)}%`);
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 4. SCROLL-DRIVEN 3D ENTRANCE ANIMATIONS
+      // ---------------------------------------------------------
+      const revealEls = document.querySelectorAll('.reveal-3d');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // ---------------------------------------------------------
+      // 5. ACADEMY CATEGORY FILTERING + BOOKMARK JUMP PULSE
+      // ---------------------------------------------------------
+      const academyFilterBtns = document.querySelectorAll('.academy-filter-btn');
+      const academyCards = document.querySelectorAll('.academy-card-item');
+
+      function setAcademyFilter(category) {
+        academyFilterBtns.forEach((b) => {
+          if (b.dataset.cat === category) {
+            b.className = 'academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-amber-500 text-obsidian shadow-md';
+          } else {
+            b.className = 'academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white';
+          }
+        });
+
+        academyCards.forEach((card) => {
+          if (category === 'all' || card.dataset.category === category) {
+            card.classList.remove('hidden');
+            card.classList.add('is-visible');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+
+      academyFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setAcademyFilter(btn.dataset.cat));
+      });
+
+      // Smooth bookmark jump + highlight pulse
+      document.querySelectorAll('.track-bookmark-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          if (!targetId || !targetId.startsWith('#track-')) return;
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+
+          // Ensure track is visible if a category filter hid it
+          if (targetEl.classList.contains('hidden')) {
+            setAcademyFilter('all');
+          }
+
+          // Trigger highlight pulse animation
+          targetEl.classList.remove('bookmark-highlight');
+          void targetEl.offsetWidth; // Force reflow
+          targetEl.classList.add('bookmark-highlight');
+          setTimeout(() => targetEl.classList.remove('bookmark-highlight'), 1600);
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 6. SOFTWARE STAGE FILTERING
+      // ---------------------------------------------------------
+      const stageFilterBtns = document.querySelectorAll('.stage-filter-btn');
+      const softwareItems = document.querySelectorAll('.software-card-item');
+
+      stageFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.stageFilter;
+          stageFilterBtns.forEach((b) => {
+            if (b === btn) {
+              b.className = 'stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-amber-500 text-obsidian shadow-md';
+            } else {
+              b.className = 'stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white';
+            }
+          });
+
+          softwareItems.forEach((item) => {
+            if (filter === 'all' || item.dataset.stage === filter) {
+              item.classList.remove('hidden');
+              item.classList.add('is-visible');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 7. FAQ ACCORDION
+      // ---------------------------------------------------------
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          document.querySelectorAll('.faq-item').forEach((el) => el.setAttribute('data-open', 'false'));
+          if (!isOpen) item.setAttribute('data-open', 'true');
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 8. TOAST NOTIFICATION SYSTEM (FOR COMING SOON LINKS)
+      // ---------------------------------------------------------
+      const toastContainer = document.getElementById('toast-container');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMessage.textContent = message || 'Coming soon';
+        toastContainer.classList.remove('toast-hidden');
+        toastContainer.classList.add('toast-visible');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastContainer.classList.remove('toast-visible');
+          toastContainer.classList.add('toast-hidden');
+        }, 3600);
+      }
+
+      document.querySelectorAll('.toast-trigger').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast(el.dataset.toast || 'Coming soon');
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 9. INTERACTIVE ENQUIRY MODAL
+      // ---------------------------------------------------------
+      const modal = document.getElementById('enquiry-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+      const modalFormView = document.getElementById('modal-form-view');
+      const modalSuccessView = document.getElementById('modal-success-view');
+      const modalSuccessText = document.getElementById('modal-success-text');
+      const enquiryForm = document.getElementById('enquiry-form');
+      const enquiryTopicSelect = document.getElementById('enquiry-topic');
+
+      function openModal(topic) {
+        modalFormView.classList.remove('hidden');
+        modalSuccessView.classList.add('hidden');
+        if (topic) {
+          const match = Array.from(enquiryTopicSelect.options).find((opt) => opt.value === topic);
+          enquiryTopicSelect.value = match ? topic : 'General Enquiry';
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-enquiry-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          mobileMenu.classList.add('hidden');
+          openModal(btn.dataset.enquiry || 'General Enquiry');
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modalDoneBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      enquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('enquiry-name').value.trim();
+        const email = document.getElementById('enquiry-email').value.trim();
+        const topic = enquiryTopicSelect.value;
+        const message = document.getElementById('enquiry-message').value.trim();
+
+        // TODO: Connect to n8n webhook, Formspree, or backend API
+        // Example: fetch('https://your-endpoint.com/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, topic, message }) });
+        void email;
+        void message;
+
+        modalSuccessText.textContent = `Thank you, ${name}. Your enquiry for "${topic}" has been recorded. Our team will follow up with a clear recommendation shortly.`;
+        modalFormView.classList.add('hidden');
+        modalSuccessView.classList.remove('hidden');
+        enquiryForm.reset();
+      });
+
+      // ---------------------------------------------------------
+      // 10. THREE.JS WEBGL HERO SCENE
+      // ---------------------------------------------------------
+      function initThreeHero() {
+        if (typeof THREE === 'undefined') return;
+        const container = document.getElementById('hero-canvas-container');
+        const canvas = document.getElementById('hero-3d-canvas');
+        if (!container || !canvas) return;
+
+        try {
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(
+            55,
+            container.clientWidth / container.clientHeight,
+            0.1,
+            1000
+          );
+          camera.position.z = 16;
+
+          const renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance',
+          });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          renderer.setSize(container.clientWidth, container.clientHeight);
+
+          const mainGroup = new THREE.Group();
+          mainGroup.position.x = window.innerWidth >= 1024 ? 4.3 : 0;
+          mainGroup.position.y = window.innerWidth >= 1024 ? 0.25 : -0.5;
+          scene.add(mainGroup);
+
+          // Outer golden wireframe icosahedron core
+          const coreGeo = new THREE.IcosahedronGeometry(3.15, 1);
+          const coreMat = new THREE.MeshBasicMaterial({
+            color: 0xf59e0b,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.42,
+          });
+          const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+          mainGroup.add(coreMesh);
+
+          // Inner glowing wireframe icosahedron
+          const innerGeo = new THREE.IcosahedronGeometry(1.75, 0);
+          const innerMat = new THREE.MeshBasicMaterial({
+            color: 0xfbbf24,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.24,
+          });
+          const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+          mainGroup.add(innerMesh);
+
+          // 10 Orbiting Glowing Nodes: 5 Amber (Academy Tracks) + 5 Emerald/Cyan (Software Products)
+          const nodes = [];
+          const nodeGroup = new THREE.Group();
+          mainGroup.add(nodeGroup);
+
+          const linePositions = new Float32Array(10 * 2 * 3);
+          const lineGeo = new THREE.BufferGeometry();
+          lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+          const lineMat = new THREE.LineBasicMaterial({
+            color: 0xf59e0b,
+            transparent: true,
+            opacity: 0.2,
+          });
+          const energyLines = new THREE.LineSegments(lineGeo, lineMat);
+          nodeGroup.add(energyLines);
+
+          for (let i = 0; i < 10; i++) {
+            const isAcademy = i < 5;
+            const radius = isAcademy ? 5.2 + (i % 2) * 0.8 : 6.4 + (i % 2) * 0.85;
+            const angle = (i / 10) * Math.PI * 2;
+            const inclination = ((i % 3) - 1) * 0.45;
+
+            const nodeGeo = new THREE.SphereGeometry(isAcademy ? 0.22 : 0.2, 16, 16);
+            const nodeMat = new THREE.MeshBasicMaterial({
+              color: isAcademy ? 0xfbbf24 : 0x10b981,
+            });
+            const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
+
+            const haloGeo = new THREE.SphereGeometry(isAcademy ? 0.42 : 0.38, 12, 12);
+            const haloMat = new THREE.MeshBasicMaterial({
+              color: isAcademy ? 0xf59e0b : 0x34d399,
+              transparent: true,
+              opacity: 0.22,
+            });
+            nodeMesh.add(new THREE.Mesh(haloGeo, haloMat));
+
+            nodeGroup.add(nodeMesh);
+            nodes.push({
+              mesh: nodeMesh,
+              radius,
+              angle,
+              speed: (isAcademy ? 0.0034 : -0.0028) * (1 + (i % 3) * 0.15),
+              inclination,
+            });
+          }
+
+          // Subtle Starfield / Depth Particles
+          const starCount = 420;
+          const starGeo = new THREE.BufferGeometry();
+          const starPos = new Float32Array(starCount * 3);
+          for (let i = 0; i < starCount; i++) {
+            starPos[i * 3] = (Math.random() - 0.5) * 42;
+            starPos[i * 3 + 1] = (Math.random() - 0.5) * 28;
+            starPos[i * 3 + 2] = (Math.random() - 0.5) * 24 - 4;
+          }
+          starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+          const starMat = new THREE.PointsMaterial({
+            color: 0xe2e8f0,
+            size: 0.075,
+            transparent: true,
+            opacity: 0.55,
+          });
+          const stars = new THREE.Points(starGeo, starMat);
+          scene.add(stars);
+
+          // Mouse-Parallax Camera Sway
+          let mouseX = 0;
+          let mouseY = 0;
+          let targetX = 0;
+          let targetY = 0;
+
+          window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+          });
+
+          window.addEventListener('resize', () => {
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+            mainGroup.position.x = window.innerWidth >= 1024 ? 4.3 : 0;
+            mainGroup.position.y = window.innerWidth >= 1024 ? 0.25 : -0.5;
+          });
+
+          function animate() {
+            requestAnimationFrame(animate);
+
+            if (is3DEnabled) {
+              coreMesh.rotation.y += 0.0032;
+              coreMesh.rotation.x += 0.0014;
+              innerMesh.rotation.y -= 0.0048;
+              innerMesh.rotation.z += 0.002;
+              stars.rotation.y += 0.0004;
+
+              const posAttr = energyLines.geometry.attributes.position;
+              nodes.forEach((n, idx) => {
+                n.angle += n.speed;
+                const x = Math.cos(n.angle) * n.radius;
+                const z = Math.sin(n.angle) * n.radius;
+                const y = Math.sin(n.angle * 1.5) * n.radius * n.inclination;
+                n.mesh.position.set(x, y, z);
+
+                posAttr.setXYZ(idx * 2, 0, 0, 0);
+                posAttr.setXYZ(idx * 2 + 1, x, y, z);
+              });
+              posAttr.needsUpdate = true;
+
+              const scrollRatio = Math.min(window.scrollY / window.innerHeight, 1.5);
+              targetX += (mouseX * 1.35 - targetX) * 0.045;
+              targetY += (-mouseY * 0.95 - scrollRatio * 1.6 - targetY) * 0.045;
+
+              camera.position.x = targetX;
+              camera.position.y = targetY;
+              camera.lookAt(mainGroup.position.x * 0.35, 0, 0);
+            }
+
+            renderer.render(scene, camera);
+          }
+
+          animate();
+        } catch (err) {
+          console.warn('WebGL hero fallback:', err);
+        }
+      }
+
+      window.addEventListener('load', initThreeHero);
+    })();
+  </script>
+</body>
+</html>

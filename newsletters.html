@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newsletters | Vividha Enterprise</title>
+  <meta name="description" content="Past editions of the Vividha Enterprise newsletter, newest first, with a link to subscribe." />
+  <link rel="canonical" href="https://vividhaenterprise.com/newsletters.html" />
+  <link rel="icon" type="image/png" href="img/favicon-64.png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/site.css" />
+
+  <style>
+    :root {
+      --bg-obsidian: #07080c;
+      --bg-surface: #0d1017;
+      --accent-amber: #f59e0b;
+      --accent-amber-light: #fbbf24;
+      --accent-emerald: #10b981;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Clean scroll offset for sticky navbar */
+    section[id],
+    .track-anchor {
+      scroll-margin-top: 6.25rem;
+    }
+
+    /* Subtle ambient architectural grid */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Glassmorphism surface */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(16, 20, 30, 0.82) 0%, rgba(10, 13, 20, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 20px 50px -20px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+    }
+
+    /* 3D Perspective & Tilt Card Engine */
+    .tilt-wrapper {
+      perspective: 1200px;
+    }
+
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .tilt-card:hover {
+      border-color: rgba(245, 158, 11, 0.38);
+      box-shadow:
+        0 28px 60px -18px rgba(0, 0, 0, 0.85),
+        0 0 34px -8px rgba(245, 158, 11, 0.18),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Dynamic Specular Glare Layer */
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(251, 191, 36, 0.16) 0%,
+        rgba(255, 255, 255, 0.06) 28%,
+        transparent 68%
+      );
+      z-index: 1;
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* True Z-Depth Floating Inner Elements */
+    .z-20-float {
+      transform: translateZ(20px);
+      transform-style: preserve-3d;
+    }
+
+    .z-32-float {
+      transform: translateZ(32px);
+      transform-style: preserve-3d;
+    }
+
+    .z-45-float {
+      transform: translateZ(45px);
+      transform-style: preserve-3d;
+    }
+
+    /* Bookmark Jump Highlight Pulse Animation */
+    @keyframes bookmarkPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75), 0 0 40px -4px rgba(245, 158, 11, 0.45);
+        border-color: rgba(251, 191, 36, 0.9);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(245, 158, 11, 0), 0 0 48px -4px rgba(245, 158, 11, 0.35);
+        border-color: rgba(251, 191, 36, 0.65);
+      }
+      100% {
+        box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .bookmark-highlight .tilt-card {
+      animation: bookmarkPulse 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll-Driven 3D Entrance Animations */
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(1100px) rotateX(10deg) translateY(34px) scale(0.97);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center top;
+    }
+
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1);
+    }
+
+    /* Flat Mode (3D Depth: OFF) & Reduced Motion Overrides */
+    body.flat-mode .tilt-card,
+    body.flat-mode .tilt-card:hover {
+      transform: none !important;
+      transform-style: flat !important;
+    }
+
+    body.flat-mode .z-20-float,
+    body.flat-mode .z-32-float,
+    body.flat-mode .z-45-float {
+      transform: none !important;
+    }
+
+    body.flat-mode .tilt-glare {
+      display: none !important;
+    }
+
+    body.flat-mode .reveal-3d {
+      transform: translateY(12px);
+    }
+
+    body.flat-mode .reveal-3d.is-visible {
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-card,
+      .z-20-float,
+      .z-32-float,
+      .z-45-float {
+        transform: none !important;
+        transition: none !important;
+      }
+      .reveal-3d {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .bookmark-highlight .tilt-card {
+        animation: none !important;
+        border-color: rgba(251, 191, 36, 0.75) !important;
+      }
+    }
+
+    /* FAQ Accordion Transition */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Glowing Amber Button */
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 10px 28px -8px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-amber:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 14px 34px -6px rgba(245, 158, 11, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Toast Notification Transition */
+    #toast-container {
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #toast-container.toast-hidden {
+      opacity: 0;
+      transform: translate(-50%, 18px);
+      pointer-events: none;
+    }
+
+    #toast-container.toast-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07080c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <header class="border-b border-white/[0.06] bg-[#07080c]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="index.html" aria-label="Vividha Enterprise home" class="group"><img src="img/logo.png" alt="Vividha Enterprise, the ai shop" width="386" height="148" class="h-12 w-auto" /></a>
+      <a href="index.html" class="text-sm font-semibold text-amber-400 hover:text-amber-300">Back to home</a>
+    </div>
+  </header>
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <h1 class="font-display text-4xl sm:text-5xl font-bold text-white mb-3">Newsletters</h1>
+    <p class="text-slate-400 mb-8 max-w-xl">Every edition we publish is kept here, newest first. Dates are shown as year-month-day.</p>
+    <a href="https://vividha-command-centre.vercel.app/subscribe" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-400 to-amber-600 text-black hover:brightness-110 transition-all mb-14">Subscribe to the newsletter <span aria-hidden="true">&rarr;</span></a>
+    <div id="nl-list" class="space-y-10"></div>
+    <p id="nl-empty" class="rounded-2xl border border-dashed border-amber-500/40 bg-amber-500/5 p-8 text-slate-300" hidden>The first edition is coming soon. Subscribe above to get it by email.</p>
+    <noscript><p class="text-slate-400">Please enable JavaScript to see the list of newsletters.</p></noscript>
+    <template id="nl-year"><section><h2 class="font-display text-2xl font-bold text-amber-400 mb-4 pb-2 border-b border-white/10"></h2><ul class="space-y-3"></ul></section></template>
+    <template id="nl-item"><li><a class="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-amber-400/50 hover:bg-white/[0.06] transition-all"><time class="block font-mono text-sm text-amber-300 mb-1"></time><span class="block font-display text-lg font-semibold text-white"></span><span class="block text-sm text-slate-400 mt-1"></span></a></li></template>
+  </main>
+  <footer class="border-t border-white/[0.08] bg-[#050609] py-8 text-center text-xs text-slate-500">&copy; 2026 Vividha Enterprise Private Limited. All rights reserved.</footer>
+  <script src="js/newsletters.js" defer></script>
+</body></html>

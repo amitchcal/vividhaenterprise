@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="claude:search" content="Preview of the Vividha Enterprise website: a 3D single-page company site covering AccelPro Academy training tracks, AccelSmith services, software products, the two founders and an enquiry form. Draft for owner approval."/>
   <title>Vividha Enterprise — Build the Capability. Run It on Better Tools.</title>
   <meta name="description" content="Vividha Enterprise runs AccelPro Academy (AI, technology and leadership training), AccelSmith (AI and automation solutions) and its own software products. Kolkata and Bengaluru." />
   <link rel="canonical" href="https://vividhaenterprise.com/" />
@@ -1107,7 +1108,7 @@
                 <div class="shrink-0"><img src="img/amit.jpg" alt="Amit Chakraborty" width="413" height="531" loading="lazy" class="w-32 sm:w-40 h-auto rounded-2xl object-cover ring-2 ring-amber-400/60 shadow-[0_12px_30px_-10px_rgba(245,158,11,0.45)]" /></div>
                 <div class="self-end">
                   <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-1 z-45-float">Amit Chakraborty</h3>
-                  <p class="text-sm font-semibold text-amber-300 mb-4">Founder and Director</p>
+                  <p class="text-sm font-semibold text-amber-300 mb-4">Founder, Director, Business and Tech Specialist</p>
                   <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Financial services</span><span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Life sciences</span><span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">Travel and tourism</span><span class="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-slate-200">500+ people trained</span></div>
                 </div>
               </div>
@@ -1120,7 +1121,7 @@
             <div class="tilt-glare"></div>
             <div class="relative z-10">
               <div class="flex flex-col sm:flex-row gap-6 mb-6 z-32-float">
-                <div class="shrink-0"><!-- PLACEHOLDER: save Aditya's photo as assets/aditya.jpg and re-run build.py --><div class="w-32 sm:w-40 aspect-[413/531] rounded-2xl border-2 border-dashed border-amber-400/40 bg-white/[0.03] flex flex-col items-center justify-center gap-2 text-center text-amber-300/80" role="img" aria-label="Photograph of Aditya Chakraborty to come"><svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke-linecap="round"/></svg><span class="text-[11px] font-semibold uppercase tracking-wider">Photo to come</span></div></div>
+                <div class="shrink-0"><img src="img/aditya.jpg" alt="Aditya Chakraborty" width="620" height="797" loading="lazy" class="w-32 sm:w-40 h-auto rounded-2xl object-cover ring-2 ring-amber-400/60 shadow-[0_12px_30px_-10px_rgba(245,158,11,0.45)]" /></div>
                 <div class="self-end">
                   <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-1 z-45-float">Aditya Chakraborty</h3>
                   <p class="text-sm font-semibold text-amber-300 mb-4">Founder, Director and Tech Specialist</p>
@@ -1313,7 +1314,7 @@
           </button>
           <div class="faq-content">
             <div class="faq-inner">
-              <p class="px-6 pb-6 text-sm sm:text-base text-slate-300/90 leading-relaxed">Two founders: Amit Chakraborty (Founder and Director) and Aditya Chakraborty (Founder, Director and Tech Specialist). Amit leads training and consulting. Aditya builds the software. Read more in the <a href="#founders" class="text-amber-400 underline hover:text-amber-300">Founders</a> section.</p>
+              <p class="px-6 pb-6 text-sm sm:text-base text-slate-300/90 leading-relaxed">Two founders: Amit Chakraborty (Founder, Director, Business and Tech Specialist) and Aditya Chakraborty (Founder, Director and Tech Specialist). Amit leads training and consulting. Aditya builds the software. Read more in the <a href="#founders" class="text-amber-400 underline hover:text-amber-300">Founders</a> section.</p>
             </div>
           </div>
         </div>
@@ -1903,7 +1904,6 @@
         if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
       });
 
-      const WEB3FORMS_KEY = 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
       const MAIL = 'info@vividhaenterprise.com';
       const enquiryMsg = document.getElementById('enquiry-msg');
       function formNote(text, bad) {
@@ -1918,20 +1918,9 @@
         const topic = enquiryTopicSelect.value;
         const message = document.getElementById('enquiry-message').value.trim();
         if (document.getElementById('enquiry-botcheck').checked) return;
-        if (WEB3FORMS_KEY.indexOf('REPLACE') === 0) {
-          formNote('This form is not connected yet. Please email ' + MAIL + '.', true);
-          return;
-        }
         formNote('Sending...', false);
-        const fd = new FormData();
-        fd.append('access_key', WEB3FORMS_KEY);
-        fd.append('subject', 'New enquiry from vividhaenterprise.com: ' + topic);
-        fd.append('from_name', 'Vividha Enterprise website');
-        fd.append('name', name);
-        fd.append('email', email);
-        fd.append('topic', topic);
-        fd.append('message', message);
-        fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
+        // contact.php (PHP mail on Hostinger) sends the enquiry to info@vividhaenterprise.com
+        fetch('contact.php', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, email, topic, message }) })
           .then((r) => r.json())
           .then((d) => {
             if (!d.success) throw new Error('rejected');

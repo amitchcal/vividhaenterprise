@@ -16,6 +16,7 @@
   <meta property="og:image" content="https://vividhaenterprise.com/img/logo.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vividha Enterprise","url":"https://vividhaenterprise.com/","logo":"https://vividhaenterprise.com/img/logo.png","email":"info@vividhaenterprise.com","slogan":"the ai shop","founder":[{"@type":"Person","name":"Amit Chakraborty"},{"@type":"Person","name":"Aditya Chakraborty"}],"sameAs":["https://www.linkedin.com/company/accelpro-academy","https://www.youtube.com/@edugemyt"]}</script>
   <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/newsletter.css" />
   <script src="js/three.min.js" defer></script>
 
   <style>
@@ -289,7 +290,7 @@
           <a href="#products" class="hover:text-amber-400 transition-colors">Products</a>
           <a href="#founders" class="hover:text-amber-400 transition-colors">Founders</a>
           <a href="#process" class="hover:text-amber-400 transition-colors">How It Works</a>
-          <a href="newsletters.html" class="hover:text-amber-400 transition-colors">Newsletters</a>
+          <a href="/newsletter/" class="hover:text-amber-400 transition-colors">Newsletter</a>
           <a href="#faq" class="hover:text-amber-400 transition-colors">FAQ</a>
         </nav>
 
@@ -339,7 +340,7 @@
       <a href="#products" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">Products</a>
       <a href="#founders" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">Founders</a>
       <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">How It Works</a>
-      <a href="newsletters.html" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">Newsletters</a>
+      <a href="/newsletter/" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">Newsletter</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">FAQ</a>
       <div class="pt-2">
         <button
@@ -1391,6 +1392,22 @@
   </section>
 
   <!-- =========================================================
+       NEWSLETTER (live feed, loaded each time the page opens)
+  ========================================================== -->
+  <section id="newsletter" class="nl-home">
+    <div class="nl-wrap">
+      <div class="nl-eyebrow">Newsletter</div>
+      <h2 class="nl-h">AI brief this week</h2>
+      <p class="nl-sub">The AI news that matters for your work, in plain English, every Sunday.</p>
+      <div class="nl-actions">
+        <a class="nl-btn nl-btn-ghost" href="/newsletter/">Read past issues</a>
+        <a class="nl-btn nl-btn-primary" data-nl-subscribe href="https://vividha-command-centre.vercel.app/subscribe" target="_blank" rel="noopener noreferrer">Subscribe free</a>
+      </div>
+      <div class="nl-grid nl-three" data-nl-feed data-limit="3" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
        8. FOOTER
   ========================================================== -->
   <footer class="border-t border-white/[0.08] bg-[#050609] py-14 sm:py-16">
@@ -1454,7 +1471,7 @@
             <a href="https://vividha-command-centre.vercel.app/subscribe" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all">Subscribe</a>
           </div>
           <ul class="space-y-2 text-xs text-slate-400">
-            <li><a href="newsletters.html" class="hover:text-amber-300 transition-colors">Newsletters</a></li>
+            <li><a href="/newsletter/" class="hover:text-amber-300 transition-colors">Newsletter</a></li>
             <li><a href="privacy.html" class="hover:text-amber-300 transition-colors">Privacy Policy</a></li>
           </ul>
         </div>
@@ -2118,5 +2135,6 @@
       window.addEventListener('load', initThreeHero);
     })();
   </script>
+  <script src="js/newsletter.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+/* Polish preview: quieter labels, no pulsing dots, no coloured glow on buttons.
+   Loaded last so it can be removed in one line if the owner prefers the original look. */
+.uppercase { text-transform: none !important; }
+.tracking-wide, .tracking-wider, .tracking-widest,
+.tracking-\[0\.2em\], .tracking-\[0\.18em\] { letter-spacing: 0 !important; }
+.animate-pulse { animation: none !important; }
+[class*="shadow-amber"], [class*="shadow-emerald"] { box-shadow: none !important; }

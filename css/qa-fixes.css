@@ -1,0 +1,13 @@
+/* Design QA fixes. Loaded after css/site.css. */
+
+/* The 3D scroll reveal tilts tall cards before they appear, and the tilted box
+   extends past the viewport edge. Clip sideways overflow without breaking sticky. */
+html, body { overflow-x: clip; }
+
+/* Replaces Tailwind's transition-all: names the properties instead of "all".
+   :where() keeps specificity at zero so duration-* and ease-* classes still win. */
+:where(.t-ui) {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow, fill, stroke, filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}

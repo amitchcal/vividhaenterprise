@@ -16,6 +16,7 @@
   <meta property="og:image" content="https://vividhaenterprise.com/img/logo.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vividha Enterprise","url":"https://vividhaenterprise.com/","logo":"https://vividhaenterprise.com/img/logo.png","email":"info@vividhaenterprise.com","slogan":"the ai shop","founder":[{"@type":"Person","name":"Amit Chakraborty"},{"@type":"Person","name":"Aditya Chakraborty"}],"sameAs":["https://www.linkedin.com/company/accelpro-academy","https://www.youtube.com/@edugemyt"]}</script>
   <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/qa-fixes.css" />
   <link rel="stylesheet" href="css/newsletter.css" />
   <script src="js/three.min.js" defer></script>
 
@@ -302,7 +303,7 @@
             type="button"
             aria-pressed="true"
             title="Toggle 3D perspective, tilt, and WebGL motion"
-            class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-500/35 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-all cursor-pointer"
+            class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-500/35 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 t-ui cursor-pointer"
           >
             <span id="toggle-3d-dot" class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
             <span id="toggle-3d-label" class="whitespace-nowrap">3D Depth: ON</span>
@@ -403,7 +404,7 @@
             href="https://accelpro.academy/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-semibold text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] hover:border-amber-400/45 backdrop-blur-md transition-all"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl text-sm sm:text-base font-semibold text-white border border-white/15 bg-white/[0.04] hover:bg-white/[0.09] hover:border-amber-400/45 backdrop-blur-md t-ui"
           >
             <span>Visit accelpro.academy ↗</span>
           </a>
@@ -472,19 +473,19 @@
         <!-- Bookmark Quick-Jump Links -->
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mr-1">Jump to Track:</span>
-          <a href="#track-growth" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Growth Track</a>
-          <a href="#track-applied-ai" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Applied AI Track</a>
-          <a href="#track-leadership" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Leadership Track</a>
-          <a href="#track-tech" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Tech Track</a>
-          <a href="#track-finance" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-all">Finance Track</a>
+          <a href="#track-growth" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 t-ui">Growth Track</a>
+          <a href="#track-applied-ai" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 t-ui">Applied AI Track</a>
+          <a href="#track-leadership" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 t-ui">Leadership Track</a>
+          <a href="#track-tech" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 t-ui">Tech Track</a>
+          <a href="#track-finance" class="track-bookmark-link px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/50 hover:text-amber-300 t-ui">Finance Track</a>
         </div>
 
         <!-- Category Filter Pills -->
         <div class="flex flex-wrap items-center gap-2 pt-3 xl:pt-0 border-t xl:border-t-0 border-white/[0.08]" role="group" aria-label="Filter academy tracks by category">
-          <button type="button" data-cat="all" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-amber-500 text-obsidian shadow-md">All</button>
-          <button type="button" data-cat="business-growth" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">Business &amp; Growth</button>
-          <button type="button" data-cat="ai-tech" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">AI &amp; Tech</button>
-          <button type="button" data-cat="leadership-finance" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">Leadership &amp; Finance</button>
+          <button type="button" data-cat="all" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold t-ui cursor-pointer bg-amber-500 text-obsidian shadow-md">All</button>
+          <button type="button" data-cat="business-growth" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold t-ui cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">Business &amp; Growth</button>
+          <button type="button" data-cat="ai-tech" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold t-ui cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">AI &amp; Tech</button>
+          <button type="button" data-cat="leadership-finance" class="academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold t-ui cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">Leadership &amp; Finance</button>
         </div>
       </div>
 
@@ -525,7 +526,7 @@
               <button
                 type="button"
                 data-enquiry="AccelPro Academy — Growth Track"
-                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer"
               >
                 Enquire
               </button>
@@ -568,7 +569,7 @@
               <button
                 type="button"
                 data-enquiry="AccelPro Academy — Applied AI Track"
-                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer"
               >
                 Enquire
               </button>
@@ -611,7 +612,7 @@
               <button
                 type="button"
                 data-enquiry="AccelPro Academy — Leadership Track"
-                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer"
               >
                 Enquire
               </button>
@@ -654,7 +655,7 @@
               <button
                 type="button"
                 data-enquiry="AccelPro Academy — Tech Track"
-                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer"
               >
                 Enquire
               </button>
@@ -697,7 +698,7 @@
               <button
                 type="button"
                 data-enquiry="AccelPro Academy — Finance Track"
-                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer"
+                class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer"
               >
                 Enquire
               </button>
@@ -745,7 +746,7 @@
             </div>
             <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
               <a href="https://accelsmith.com/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">Visit AccelSmith ↗</a>
-              <button type="button" data-enquiry="AccelSmith — Process automation" class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer">Enquire</button>
+              <button type="button" data-enquiry="AccelSmith — Process automation" class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer">Enquire</button>
             </div>
           </article>
         </div>
@@ -763,7 +764,7 @@
             </div>
             <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
               <a href="https://accelsmith.com/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">Visit AccelSmith ↗</a>
-              <button type="button" data-enquiry="AccelSmith — AI agents" class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer">Enquire</button>
+              <button type="button" data-enquiry="AccelSmith — AI agents" class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer">Enquire</button>
             </div>
           </article>
         </div>
@@ -781,7 +782,7 @@
             </div>
             <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
               <a href="https://accelsmith.com/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">Visit AccelSmith ↗</a>
-              <button type="button" data-enquiry="AccelSmith — Build vs buy advice" class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer">Enquire</button>
+              <button type="button" data-enquiry="AccelSmith — Build vs buy advice" class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer">Enquire</button>
             </div>
           </article>
         </div>
@@ -799,7 +800,7 @@
             </div>
             <div class="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 z-32-float">
               <a href="https://accelsmith.com/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">Visit AccelSmith ↗</a>
-              <button type="button" data-enquiry="AccelSmith — AI governance" class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 transition-all cursor-pointer">Enquire</button>
+              <button type="button" data-enquiry="AccelSmith — AI governance" class="open-enquiry-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.07] hover:bg-amber-500 hover:text-obsidian text-white border border-white/10 t-ui cursor-pointer">Enquire</button>
             </div>
           </article>
         </div>
@@ -826,13 +827,13 @@
 
         <!-- Stage Filter Pills -->
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filter software products by stage">
-          <button type="button" data-stage-filter="all" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-amber-500 text-obsidian shadow-md">
+          <button type="button" data-stage-filter="all" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold t-ui cursor-pointer bg-amber-500 text-obsidian shadow-md">
             All (5)
           </button>
-          <button type="button" data-stage-filter="live" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-emerald-400/40 hover:text-white">
+          <button type="button" data-stage-filter="live" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold t-ui cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-emerald-400/40 hover:text-white">
             Live (2)
           </button>
-          <button type="button" data-stage-filter="development" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">
+          <button type="button" data-stage-filter="development" class="stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold t-ui cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white">
             In Development (3)
           </button>
         </div>
@@ -1251,8 +1252,8 @@
           >
             Open Enquiry Form
           </button>
-          <a href="mailto:info@vividhaenterprise.com" class="px-5 py-3 rounded-xl text-sm font-semibold text-white bg-white/[0.06] border border-white/15 hover:border-amber-400/45 transition-all">Email Us</a>
-          <a href="https://wa.me/919330352283?text=Hello%20Vividha%20Enterprise" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 hover:bg-emerald-500/20 transition-all">WhatsApp Us</a>
+          <a href="mailto:info@vividhaenterprise.com" class="px-5 py-3 rounded-xl text-sm font-semibold text-white bg-white/[0.06] border border-white/15 hover:border-amber-400/45 t-ui">Email Us</a>
+          <a href="https://wa.me/919330352283?text=Hello%20Vividha%20Enterprise" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl text-sm font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 hover:bg-emerald-500/20 t-ui">WhatsApp Us</a>
         </div>
       </div>
     </div>
@@ -1466,9 +1467,9 @@
         <div>
           <h4 class="font-display text-xs font-semibold uppercase tracking-widest text-amber-400 mb-4">Connect &amp; Legal</h4>
           <div class="flex flex-wrap gap-2 mb-6">
-            <a href="https://www.linkedin.com/company/accelpro-academy" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all">LinkedIn</a>
-            <a href="https://www.youtube.com/@edugemyt" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all">YouTube</a>
-            <a href="https://vividha-command-centre.vercel.app/subscribe" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 transition-all">Subscribe</a>
+            <a href="https://www.linkedin.com/company/accelpro-academy" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 t-ui">LinkedIn</a>
+            <a href="https://www.youtube.com/@edugemyt" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 t-ui">YouTube</a>
+            <a href="https://vividha-command-centre.vercel.app/subscribe" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-300 hover:border-amber-400/40 hover:text-amber-300 t-ui">Subscribe</a>
           </div>
           <ul class="space-y-2 text-xs text-slate-400">
             <li><a href="/newsletter/" class="hover:text-amber-300 transition-colors">Newsletter</a></li>
@@ -1519,8 +1520,8 @@
 
         <!-- Placeholder Quick-Contact Buttons inside Modal -->
         <div class="grid grid-cols-2 gap-2.5 mb-5">
-          <a href="mailto:info@vividhaenterprise.com" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/40 hover:text-amber-300 transition-all">Email Us</a>
-          <a href="https://wa.me/919330352283?text=Hello%20Vividha%20Enterprise" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 hover:bg-emerald-500/20 transition-all">WhatsApp Us</a>
+          <a href="mailto:info@vividhaenterprise.com" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold bg-white/[0.05] border border-white/10 text-slate-200 hover:border-amber-400/40 hover:text-amber-300 t-ui">Email Us</a>
+          <a href="https://wa.me/919330352283?text=Hello%20Vividha%20Enterprise" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 hover:bg-emerald-500/20 t-ui">WhatsApp Us</a>
         </div>
 
         <form id="enquiry-form" class="space-y-4">
@@ -1671,13 +1672,13 @@
           toggle3DBtn.setAttribute('aria-pressed', 'true');
           toggle3DLabel.textContent = '3D Depth: ON';
           toggle3DDot.className = 'w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]';
-          toggle3DBtn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-500/35 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-all cursor-pointer';
+          toggle3DBtn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-500/35 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 t-ui cursor-pointer';
         } else {
           document.body.classList.add('flat-mode');
           toggle3DBtn.setAttribute('aria-pressed', 'false');
           toggle3DLabel.textContent = '3D Depth: OFF';
           toggle3DDot.className = 'w-2 h-2 rounded-full bg-slate-500';
-          toggle3DBtn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-400 hover:text-white transition-all cursor-pointer';
+          toggle3DBtn.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-400 hover:text-white t-ui cursor-pointer';
         }
       }
 
@@ -1766,9 +1767,9 @@
       function setAcademyFilter(category) {
         academyFilterBtns.forEach((b) => {
           if (b.dataset.cat === category) {
-            b.className = 'academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-amber-500 text-obsidian shadow-md';
+            b.className = 'academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold t-ui cursor-pointer bg-amber-500 text-obsidian shadow-md';
           } else {
-            b.className = 'academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white';
+            b.className = 'academy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold t-ui cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white';
           }
         });
 
@@ -1818,9 +1819,9 @@
           const filter = btn.dataset.stageFilter;
           stageFilterBtns.forEach((b) => {
             if (b === btn) {
-              b.className = 'stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-amber-500 text-obsidian shadow-md';
+              b.className = 'stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold t-ui cursor-pointer bg-amber-500 text-obsidian shadow-md';
             } else {
-              b.className = 'stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white';
+              b.className = 'stage-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold t-ui cursor-pointer bg-white/[0.05] text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-white';
             }
           });
 

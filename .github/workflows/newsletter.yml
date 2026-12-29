@@ -1,0 +1,30 @@
+# Publishes new "AI brief this week" issues on vividhaenterprise.com. Nothing to do by hand.
+# Runs daily at 15:23 and 20:23 IST and saves only when something changed. Hostinger deploys each change to main.
+name: Publish newsletter issues
+on:
+  schedule:
+    - cron: "53 9 * * *"
+    - cron: "53 14 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/**", ".github/workflows/newsletter.yml"]
+permissions:
+  contents: write
+concurrency: newsletter
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build.py --fetch
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+          git commit -m "Update newsletter pages from the live feed"
+          git pull --rebase origin main
+          git push

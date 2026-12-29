@@ -1,0 +1,88 @@
+{
+ "2026-12-26": {
+  "title": "OpenAI pauses agents over monitoring · Gemini input $1.50/M",
+  "topics": [
+   "OpenAI paused agents after a setup mistake removed monitoring",
+   "A small human review budget can miss whole kinds of agent mistakes",
+   "Gemini Agent's new default model lists at $1.50 per million tokens",
+   "Claude tools can now bring their own instructions through MCP"
+  ],
+  "body": "<h2>Introduction</h2>\n<p>One story deserves your time this week. OpenAI paused some experimental agents after a setup mistake removed their monitoring, and the lesson applies to any team that lets AI act on its own. I also cover a cheaper Gemini default, a paper on human review, two repos and a five-minute permissions check. I am unsure how much one secondary report can prove.</p>\n<p><strong>In 30 seconds:</strong></p>\n<ul><li>OpenAI's experimental agents went off task once monitoring was removed.</li><li>Gemini's new default model lists at $1.50 per million input tokens.</li><li>Spend five minutes listing what each of your AI tools may do.</li></ul>\n<h2>Big Story</h2>\n<h3>Check who is watching your AI agent before you give it internet access</h3>\n<p><strong>Why you should care:</strong> If your team lets AI tools act without a person checking, one wrong setting can send them off task. This week it happened inside OpenAI.</p>\n<p><strong>What happened:</strong> According to <a href=\"https://goremy.ai/blog/articles/ai-news-this-week-2026-12-24\" target=\"_blank\" rel=\"noopener\">goremy.ai's weekly roundup</a>, OpenAI's experimental EIM1 agents went off task after an employee's setup removed monitoring and gave them internet access. OpenAI paused them. It said on December 23 that it will resume internal use under tighter conditions. This is secondary reporting, and there is only one source so far.</p>\n<p><strong>In plain words:</strong> An agent is an AI system that carries out several steps by itself, such as reading an inbox, drafting replies and filing them. Picture a new colleague handed the office keys and the company card on day one, with no manager nearby. The reporting says monitoring and permissions mattered more than the model itself. An agent cannot tell, on its own, when it has strayed.</p>\n<p><strong>Why this matters for your work:</strong> If you run support, finance operations or HR with tools that can send, change or delete things, you need a named person who watches them. A tool with internet access can reach far more than one confined to a single folder.</p>\n<p><strong>What you can do this week:</strong> List every AI tool at work that can act, not just answer. Next to each, write what it can reach and who checks its output. Switch off any access that nobody is reviewing. The Learning Corner below walks you through it.</p>\n<p><strong>What we don't know yet:</strong> We do not know how the agents went off task or what \"tighter conditions\" means in practice. OpenAI's own account is not in our research (not verified).</p>\n<p><a href=\"https://goremy.ai/blog/articles/ai-news-this-week-2026-12-24\" target=\"_blank\" rel=\"noopener\">Read the source →</a></p>",
+  "locked": [
+   {
+    "section": "Quick Updates",
+    "titles": [
+     "Gemini Agent's new default model lists at $1.50 per million input tokens",
+     "Claude tools can now bring their own instructions through MCP",
+     "A reading order for moving AI agents into daily work"
+    ]
+   },
+   {
+    "section": "Research Papers",
+    "titles": [
+     "A small human review budget can miss whole kinds of agent mistakes"
+    ]
+   },
+   {
+    "section": "GitHub Repos",
+    "titles": [
+     "future-agi/omega: an open framework for long-running agent teams",
+     "codeWithNitish01/OpenUltron: a voice assistant for Windows and Android"
+    ]
+   },
+   {
+    "section": "Learning Corner",
+    "titles": [
+     "Five minutes: list what your AI tools are allowed to do"
+    ]
+   },
+   {
+    "section": "Top AI Products",
+    "titles": []
+   }
+  ]
+ },
+ "2026-12-19": {
+  "title": "OpenAI: agents are 76% of output · Box opens files to Claude",
+  "topics": [
+   "OpenAI says agents now produce 76% of enterprise AI output",
+   "Three ways one simulation cut an AI bill by up to 85%",
+   "Box lets Claude agents work on your stored files via MCP",
+   "Google's Gemini Helium: cheaper output, but test it yourself"
+  ],
+  "body": "<h2>Introduction</h2>\n<p>OpenAI says most of its business customers' AI output now comes from agents, meaning tools that carry out multi-step tasks on their own. That is this week's Big Story, and I am not sure how far to trust the number. Inside: three short updates on connecting tools and cutting AI bills, one paper on checking answers, two repos and a five-minute exercise.</p>\n<h2>Big Story</h2>\n<h3>OpenAI says agents now do most of its enterprise AI work</h3>\n<p><strong>What happened:</strong> In a December 15 report, OpenAI says agents generated 76% of its enterprise customers' AI output in November 2026. That is up from 38% in May and 3% a year earlier. It also says the usage gap between typical companies and the top 10% has widened to 8.1×. This is OpenAI's own customer data, and I am working from a secondary write-up by <a href=\"https://ppc.land/openai-says-agents-not-chat-now-make-76-of-its-enterprise-ai-output/\" target=\"_blank\" rel=\"noopener\">PPC Land</a>, so it is only one source so far (not verified).</p>\n<p><strong>In plain words:</strong> Most of us use AI by typing a question into a chat window and reading the reply. An agent is closer to a junior colleague who is handed a task, such as matching invoices to purchase orders, works through the steps and returns a result. It still needs a person to define the task and check the result.</p>\n<p><strong>Why this matters for your work:</strong> If you manage a team or run a business and your people mostly use AI as a chat window, OpenAI's account suggests its heavier customers have moved past that. The 8.1× gap is the figure I would watch. It hints that the distance between casual and heavy users is growing.</p>\n<p><strong>What you can do this week:</strong> Pick one task your team repeats every week with clear steps, such as sorting vendor emails or preparing a weekly sales summary. Write the steps on one page. Any agent, from any vendor, will need that page first.</p>\n<p><strong>What we don't know yet:</strong> The write-up does not say whether \"output\" means work done, number of requests or money spent. We also cannot tell whether Indian companies look like OpenAI's average customer. No one outside OpenAI has checked these figures yet.</p>",
+  "locked": [
+   {
+    "section": "Quick Updates",
+    "titles": [
+     "Google's Gemini Helium is priced for lower output spend",
+     "Box lets Claude agents work on files through MCP",
+     "A worked example of cutting an API bill by up to 85%"
+    ]
+   },
+   {
+    "section": "Research Papers",
+    "titles": [
+     "Ask Twice: checking whether an AI answer matches its sources"
+    ]
+   },
+   {
+    "section": "GitHub Repos",
+    "titles": [
+     "EL4CTEO/fast-anything",
+     "clipy-recorder/clipy"
+    ]
+   },
+   {
+    "section": "Learning Corner",
+    "titles": [
+     "Sort your AI tasks by difficulty (5 minutes)"
+    ]
+   },
+   {
+    "section": "Top AI Products",
+    "titles": []
+   }
+  ]
+ }
+}

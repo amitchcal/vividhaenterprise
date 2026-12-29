@@ -18,7 +18,25 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Vividha Enterprise: AI training, automation and software" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://vividhaenterprise.com/#org", "name": "Vividha Enterprise", "legalName": "Vividha Enterprise Private Limited", "url": "https://vividhaenterprise.com/", "logo": "https://vividhaenterprise.com/img/logo.png", "image": "https://vividhaenterprise.com/img/share.png", "slogan": "the ai shop", "description": "Vividha Enterprise runs AccelPro Academy (training), AccelSmith (AI and automation consulting) and its own software products.", "email": "info@vividhaenterprise.com", "address": {"@type": "PostalAddress", "streetAddress": "390 S N Roy Road", "addressLocality": "Kolkata", "postalCode": "700038", "addressCountry": "IN"}, "founder": [{"@type": "Person", "name": "Amit Chakraborty", "sameAs": "https://www.linkedin.com/in/amitchcal"}, {"@type": "Person", "name": "Aditya Chakraborty", "sameAs": "https://www.linkedin.com/in/aditya-chakra"}], "subOrganization": [{"@type": "EducationalOrganization", "name": "AccelPro Academy", "url": "https://accelpro.academy/"}, {"@type": "Organization", "name": "AccelSmith", "url": "https://accelsmith.com/"}], "sameAs": ["https://www.facebook.com/vividhaenterprise", "https://www.instagram.com/vividhaenterprise/"]}</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://vividhaenterprise.com/#org",
+  "name": "Vividha Enterprise",
+  "legalName": "Vividha Enterprise Private Limited",
+  "url": "https://vividhaenterprise.com/",
+  "logo": "https://vividhaenterprise.com/img/logo.png",
+  "description": "Vividha Enterprise runs AccelPro Academy (training), AccelSmith (AI and automation consulting) and its own software products.",
+  "email": "info@vividhaenterprise.com",
+  "address": {"@type": "PostalAddress", "streetAddress": "390 S N Roy Road", "addressLocality": "Kolkata", "postalCode": "700038", "addressCountry": "IN"},
+  "founder": [{"@type": "Person", "name": "Amit Chakraborty"}, {"@type": "Person", "name": "Aditya Chakraborty"}],
+  "subOrganization": [
+    {"@type": "EducationalOrganization", "name": "AccelPro Academy", "url": "https://accelpro.academy/"},
+    {"@type": "Organization", "name": "AccelSmith", "url": "https://accelsmith.com/"}
+  ]
+}
+</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Vividha Enterprise", "url": "https://vividhaenterprise.com/", "publisher": {"@id": "https://vividhaenterprise.com/#org"}}</script>
   <link rel="stylesheet" href="css/site.css" />
   <link rel="stylesheet" href="css/newsletter.css?v=2" />
@@ -151,6 +169,11 @@
       transform: perspective(1100px) rotateX(10deg) translateY(34px) scale(0.97);
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       transform-origin: center top;
+    }
+
+    /* Phones: no 3D tilt before a card appears, because it pushed the page 16px too wide */
+    @media (max-width: 767px) {
+      .reveal-3d:not(.is-visible) { transform: translateY(24px); }
     }
 
     .reveal-3d.is-visible {

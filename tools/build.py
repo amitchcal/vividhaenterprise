@@ -256,7 +256,7 @@ PAGES = {  # file: (path, output, title, description, page type)
     "about.html": ("/about/", "about/index.html", "About Vividha Enterprise and its founders",
         "Vividha Enterprise is a Kolkata company founded by Amit and Aditya Chakraborty. It runs AccelPro Academy, AccelSmith and its own software products.", "AboutPage"),
     "contact.html": ("/contact/", "contact/index.html", "Contact Vividha Enterprise, Kolkata",
-        "Contact Vividha Enterprise about AI training, automation work or our software products. Email, WhatsApp, enquiry form and office address in Kolkata.", "ContactPage"),
+        "Contact Vividha Enterprise, the company behind AccelPro Academy and AccelSmith. Email, WhatsApp, enquiry form and office address in Kolkata.", "ContactPage"),
     "privacy.html": ("/privacy.html", "privacy.html", "Privacy policy | Vividha Enterprise",
         "What the Vividha Enterprise website collects when you send an enquiry, why we use it, who handles it, how long we keep it and the choices you have.", "WebPage"),
 }

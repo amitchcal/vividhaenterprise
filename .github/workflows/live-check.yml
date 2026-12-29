@@ -1,0 +1,15 @@
+# Tests the live site after each deployment. Results show on the run page under Annotations.
+name: Check the live site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 150  # give Hostinger time to deploy
+        if: github.event_name == 'push'
+      - run: python3 tools/live_check.py
